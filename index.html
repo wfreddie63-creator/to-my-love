@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7dce7"><title>To My 宝贝 💗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">A LITTLE HOME FOR TWO</div>
+    <h1>To My 宝贝 <span>♡</span></h1>
+    <p>不只是一个网站，是属于我们的两个人的小天地。</p>
+  </header>
+
+  <section id="authPanel" class="panel auth">
+    <h2>💌 欢迎来到恋爱小屋</h2>
+    <p class="muted">先登录或注册账号，再邀请另一半加入。</p>
+    <form id="authForm">
+      <label>电子邮件<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>密码<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="至少 6 个字符"></label>
+      <div class="row"><button class="primary" type="submit" id="loginBtn">登录</button><button class="secondary" type="button" id="signupBtn">注册账号</button></div>
+    </form>
+    <p id="authStatus" class="status" aria-live="polite"></p>
+  </section>
+
+  <main id="appPanel" hidden>
+    <section class="panel welcome">
+      <div><div class="eyebrow">OUR PRIVATE SPACE</div><h2 id="hello">嗨，宝贝 💗</h2><p id="coupleStatus" class="muted">正在准备你们的小天地……</p></div>
+      <button id="logoutBtn" class="textbtn">退出登录</button>
+    </section>
+
+    <section class="panel couple">
+      <h3>👩🏻‍❤️‍👨🏻 连接你们的账号</h3>
+      <div id="notPaired">
+        <p class="muted">创建专属空间，或输入另一半分享给你的邀请码。</p>
+        <div class="row"><button id="createCouple" class="primary" type="button">创建我们的空间</button></div>
+        <form id="joinForm" class="row joinrow"><input id="inviteCode" maxlength="8" placeholder="输入 8 位邀请码" aria-label="邀请码"><button class="secondary" type="submit">加入</button></form>
+      </div>
+      <div id="paired" hidden>
+        <p>你们的专属邀请码：</p><div class="invite" id="inviteDisplay">--------</div>
+        <p class="muted small">把邀请码分享给另一半。请只分享给你信任的人。</p>
+        <div class="row"><button id="copyInvite" class="secondary" type="button">复制邀请码</button><button id="refreshCouple" class="secondary" type="button">刷新状态</button></div>
+      </div>
+    </section>
+
+    <section id="features" hidden>
+      <nav class="tabs" aria-label="恋爱功能">
+        <button class="tab active" data-tab="chat">💬 聊天</button>
+        <button class="tab" data-tab="mood">🌷 心情</button>
+        <button class="tab" data-tab="album">📸 相册</button>
+        <button class="tab" data-tab="letter">💌 情书</button>
+      </nav>
+      <section class="panel tabpage active" id="chat">
+        <h3>💬 只属于你们的聊天</h3><div id="messages" class="messages" aria-live="polite"><p class="muted">还没有消息，先说声嗨吧！</p></div>
+        <form id="messageForm" class="row composer"><input id="messageInput" maxlength="1000" placeholder="写一句想对宝贝说的话…" required><button class="primary" type="submit">发送 ❤️</button></form>
+      </section>
+      <section class="panel tabpage" id="mood">
+        <h3>🌷 今天的心情</h3><p class="muted">分享心情，让对方更懂你。</p>
+        <form id="moodForm"><label>选择今天的心情<select id="moodSelect"><option>🥰 开心</option><option>😌 平静</option><option>🥺 有点难过</option><option>😤 有点生气</option><option>😘 想你了</option><option>😴 有点累</option></select></label><label>想说的话（选填）<input id="moodNote" maxlength="300" placeholder="今天想告诉你…"></label><button class="primary" type="submit">分享心情</button></form>
+        <div id="moodFeed" class="feed"></div>
+      </section>
+      <section class="panel tabpage" id="album">
+        <h3>📸 我们的回忆相册</h3><p class="muted">上传的照片只对这个恋爱空间的成员开放。</p>
+        <form id="photoForm"><label>选择照片<input id="photoFile" type="file" accept="image/*" required></label><label>照片说明<input id="photoCaption" maxlength="160" placeholder="那天我们去了……"></label><button class="primary" type="submit">上传回忆 🌸</button></form>
+        <div id="photoGrid" class="photos"></div>
+      </section>
+      <section class="panel tabpage" id="letter">
+        <h3>💌 写一封给宝贝的情书</h3><form id="letterForm"><label>想对宝贝说的话<textarea id="letterText" rows="5" maxlength="2000" required placeholder="亲爱的宝贝：&#10;&#10;今天也想告诉你……"></textarea></label><button class="primary" type="submit">送出情书 💗</button></form><div id="letterFeed" class="feed"></div>
+      </section>
+    </section>
+    <p id="appStatus" class="status" aria-live="polite"></p>
+  </main>
+  <footer>Made with love · To My 宝贝 💗</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
